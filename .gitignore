@@ -1,0 +1,12 @@
+node_modules/
+frontend/node_modules/
+server/node_modules/
+frontend/dist/
+server/dist/
+build/
+cpp-engine/bin/
+server/data/*.sqlite*
+.vite/
+coverage/
+*.log
+.DS_Store

@@ -1,0 +1,36 @@
+name: Build & Test Disaster Rescue Commander
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend & frontend dependencies
+        run: |
+          npm --prefix server ci
+          npm --prefix frontend ci
+
+      - name: Build & run C++17 simulation engine tests
+        run: npm run test:cpp
+
+      - name: Run frontend 3D world & gameplay tests
+        run: npm --prefix frontend run test
+
+      - name: Run backend SQLite & Socket.IO multiplayer tests
+        run: npm --prefix server run test
+
+      - name: Build production bundles
+        run: npm run build

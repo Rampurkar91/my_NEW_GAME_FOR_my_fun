@@ -1,0 +1,15 @@
+{
+  "name": "disaster-rescue-commander-mega-city",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Disaster Rescue Commander: Mumbai Mega City 3D Open-World Simulation & Real-Time Multiplayer Update",
+  "scripts": {
+    "build:cpp": "bash cpp-engine/build.sh",
+    "test:cpp": "bash cpp-engine/build.sh && ./cpp-engine/bin/drc_tests",
+    "dev:server": "npm --prefix server run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "bash cpp-engine/build.sh && npm --prefix frontend run build && npm --prefix server run build",
+    "start": "npm --prefix server run start",
+    "test": "npm run test:cpp && npm --prefix frontend run test && npm --prefix server run test"
+  }
+}
